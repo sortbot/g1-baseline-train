@@ -73,3 +73,7 @@ datasets
 
 # Mimic
 *.npz
+
+# V9 baseline frozen artifacts (override Deploy/Mimic gitignore rules above)
+!baseline_artifacts/
+!baseline_artifacts/**
