@@ -176,3 +176,15 @@ gym.register(
         "rsl_rl_cfg_entry_point": "unitree_rl_lab.tasks.locomotion.agents.rsl_rl_ppo_v9_ld_cfg:V9LDPPORunnerCfg",
     },
 )
+
+# V10-StandBase: 480D unified baseline (C++ + Python), yaw ±0.5 rad/s
+gym.register(
+    id="Unitree-G1-29dof-Velocity-V10",
+    entry_point="isaaclab.envs:ManagerBasedRLEnv",
+    disable_env_checker=True,
+    kwargs={
+        "env_cfg_entry_point": f"{__name__}.velocity_env_cfg_v10:G1V10EnvCfg",
+        "play_env_cfg_entry_point": f"{__name__}.velocity_env_cfg_v10:G1V10PlayEnvCfg",
+        "rsl_rl_cfg_entry_point": "unitree_rl_lab.tasks.locomotion.agents.rsl_rl_ppo_v10_cfg:V10PPORunnerCfg",
+    },
+)
