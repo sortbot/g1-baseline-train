@@ -38,9 +38,8 @@ observations:
     clip: null
     scale: [1.0, 1.0, 1.0]
     history_length: 5
-  velocity_commands:
-  # keyboard_velocity_commands:
-    params: {command_name: base_velocity}
+  velocity_commands:  # 手柄控制: 左摇杆前后/左右, 右摇杆X旋转
+    params: {}
     clip: null
     scale: [1.0, 1.0, 1.0]
     history_length: 5

@@ -1,5 +1,6 @@
 FSM:
-  _: # enabled fsms
+  initial_state: "FixStand"  # auto-start in FixStand, skip waiting for L2+Up
+  _:
     Passive:
       id: 1
     FixStand:
@@ -7,69 +8,209 @@ FSM:
     Velocity:
       id: 3
       type: RLBase
-
-    Mimic_Dance_102: # uncomment to enable
+    Mimic_Dance_102:
       id: 101
       type: Mimic
     Mimic_Gangnam_Style:
       id: 102
       type: Mimic
-
   Passive:
-    transitions: 
+    transitions:
       FixStand: LT + up.on_pressed
-    mode: [
-      1,1,1,1,1,1,
-      1,1,1,1,1,1,
-      1,1,1,
-      1,1,1,1,1,1,1,
-      1,1,1,1,1,1,1,
-    ]
-    kd: [
-      3,3,3,3,3,3,
-      3,3,3,3,3,3,
-      3,3,3,
-      3,3,3,3,3,3,3,  
-      3,3,3,3,3,3,3,  
-    ]
+    mode:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    kd:
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
+    - 3
   FixStand:
-    transitions: 
+    transitions:
       Passive: LT + B.on_pressed
       Velocity: RB + X.on_pressed
-    kp: [
-      100., 100., 100., 150., 40., 40.,
-      100., 100., 100., 150., 40., 40.,
-      200,200,200,
-      40,40,40,40,40,40,40,
-      40,40,40,40,40,40,40,
-    ]
-    kd: [
-      2,2,2,4,2,2,
-      2,2,2,4,2,2,
-      5,5,5,
-      10,10,10,10,10,10,10,
-      10,10,10,10,10,10,10,
-    ]
-    ts: [0, 3]
-    qs: [
-      [],
-      [ -0.1, 0,0,0.3,-0.2,0,
-        -0.1, 0,0,0.3,-0.2,0,
-        0,0,0,
-        0, 0.25,0,0.97,0.15, 0,0,
-        0, -0.25,0,0.97,-0.15, 0,0
-      ]
-    ]
+    kp:
+    - 100.0
+    - 100.0
+    - 100.0
+    - 150.0
+    - 40.0
+    - 40.0
+    - 100.0
+    - 100.0
+    - 100.0
+    - 150.0
+    - 40.0
+    - 40.0
+    - 200
+    - 200
+    - 200
+    - 40
+    - 40
+    - 40
+    - 40
+    - 40
+    - 40
+    - 40
+    - 40
+    - 40
+    - 40
+    - 40
+    - 40
+    - 40
+    - 40
+    kd:
+    - 5    # HW0 left hip pitch
+    - 2    # HW1 left hip roll
+    - 2    # HW2 left hip yaw
+    - 4    # HW3 left knee
+    - 10   # HW4 left ankle pitch
+    - 2    # HW5 left ankle roll
+    - 5    # HW6 right hip pitch
+    - 2    # HW7 right hip roll
+    - 2    # HW8 right hip yaw
+    - 4    # HW9 right knee
+    - 10   # HW10 right ankle pitch
+    - 2    # HW11 right ankle roll
+    - 5
+    - 5
+    - 5
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    - 10
+    ts:
+    - 0
+    - 3
+    qs:
+    - - -0.1  # start directly from standing pose (not from zeros)
+      - 0
+      - 0
+      - 0.3
+      - -0.2
+      - 0
+      - -0.1
+      - 0
+      - 0
+      - 0.3
+      - -0.2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0.3
+      - 0.25
+      - 0
+      - 0.97
+      - 0.15
+      - 0
+      - 0
+      - 0.3
+      - -0.25
+      - 0
+      - 0.97
+      - -0.15
+      - 0
+      - 0
+    - - -0.1
+      - 0
+      - 0
+      - 0.3
+      - -0.2
+      - 0
+      - -0.1
+      - 0
+      - 0
+      - 0.3
+      - -0.2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0.3
+      - 0.25
+      - 0
+      - 0.97
+      - 0.15
+      - 0
+      - 0
+      - 0.3
+      - -0.25
+      - 0
+      - 0.97
+      - -0.15
+      - 0
+      - 0
   Velocity:
-    transitions: 
+    transitions:
       Passive: LT + B.on_pressed
       Mimic_Dance_102: LT(2s) + down.on_pressed
       Mimic_Gangnam_Style: LT(2s) + left.on_pressed
-
-    policy_dir: config/policy/velocity
-    # policy_dir: ../../../logs/rsl_rl/unitree_g1_29dof_velocity
+    policy_dir: /home/ax/my_projects/unitree_rl_lab/deploy/robots/g1_29dof/config/policy/velocity/v0
   Mimic_Dance_102:
-    transitions: 
+    transitions:
       Passive: LT + B.on_pressed
       Velocity: RB + X.on_pressed
     fps: 60
@@ -78,7 +219,7 @@ FSM:
     time_start: 2.8
     time_end: 24.0
   Mimic_Gangnam_Style:
-    transitions: 
+    transitions:
       Passive: LT + B.on_pressed
       Velocity: RB + X.on_pressed
     fps: 60
@@ -86,4 +227,3 @@ FSM:
     policy_dir: config/policy/mimic/gangnam_style/
     time_start: 5.2
     time_end: 25.5
-

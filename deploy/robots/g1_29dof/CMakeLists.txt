@@ -7,6 +7,7 @@ find_package(Boost REQUIRED COMPONENTS program_options)
 find_package(yaml-cpp REQUIRED)
 
 include_directories(
+  /home/ax/my_projects/unitree_sdk2/include  # Local modified unitree_sdk2 (higher priority)
   /usr/include/eigen3
   /usr/local/include/ddscxx # dds
   /usr/local/include/iceoryx/v2.0.2 # dds

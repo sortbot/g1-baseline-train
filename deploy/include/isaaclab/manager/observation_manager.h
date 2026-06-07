@@ -71,14 +71,17 @@ public:
 
         if(use_gym_history)
         {
-            for(int h = 0; h < group_terms[0].history_length; ++h)
+            // TIME-MAJOR, oldest-first: [frame_t-4(96D), frame_t-3(96D), ..., frame_t(96D)]
+            // Each frame = [ang_vel(3), grav(3), cmd(3), jpos(29), jvel(29), act(29)]
+            // Matches test_velocity_pure_python.py: np.concatenate(list(obs_history))
+            for(int h = 0; h < (int)group_terms[0].history_length; ++h)
             {
                 for(auto & term : group_terms)
                 {
                     auto term_obs_scaled = term.get(h);
                     obs.insert(obs.end(), term_obs_scaled.begin(), term_obs_scaled.end());
                 }
-            }            
+            }
         }
         else
         {
@@ -94,8 +97,17 @@ public:
 protected:
     void _prapare_terms()
     {
-        // check whether have multiple input
-        bool only_one_input = this->cfg.begin()->second["params"].IsDefined(); // trick to check
+        // check whether have multiple input (skip config keys like use_gym_history, scale_first)
+        bool only_one_input = false;
+        for(auto it = this->cfg.begin(); it != this->cfg.end(); ++it) {
+            std::string key = it->first.as<std::string>();
+            if(key == "use_gym_history" || key == "scale_first") {
+                continue;  // skip config keys
+            }
+            // check if this is an observation term (has params field) or a group
+            only_one_input = it->second["params"].IsDefined();
+            break;
+        }
         if(only_one_input) {
             group_obs_term_cfgs_["obs"] = _prepare_group_terms(this->cfg); // default group name
         } else {
@@ -111,6 +123,10 @@ protected:
     {
         std::vector<ObservationTermCfg> terms;
         bool scale_first = false; // isaaclab default: clip first
+
+        std::cout << "[OBS ORDER] Parsing observation terms in order:" << std::endl;
+        int term_idx = 0;
+
         for(auto it = group_cfg.begin(); it != group_cfg.end(); ++it)
         {
             std::string key = it->first.as<std::string>();
@@ -120,10 +136,13 @@ protected:
             }
             if(it->first.as<std::string>() == "use_gym_history") { // set only once
                 use_gym_history = it->second.as<bool>();
+                std::cout << "[OBS ORDER]   use_gym_history=" << use_gym_history << std::endl;
                 continue;
             }
 
             /*** observation terms ***/
+            std::cout << "[OBS ORDER]   " << term_idx++ << ": " << key << std::endl;
+
             const auto term_yaml_cfg = it->second;
             ObservationTermCfg term_cfg;
             term_cfg.params = term_yaml_cfg["params"];

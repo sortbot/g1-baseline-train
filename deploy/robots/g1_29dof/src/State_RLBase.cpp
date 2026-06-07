@@ -24,7 +24,6 @@ REGISTER_OBSERVATION(keyboard_velocity_commands)
     std::vector<float> cmd = {0.0f, 0.0f, 0.0f};
     if (key_commands.find(key) != key_commands.end())
     {
-        // TODO: smooth and limit the velocity commands
         cmd = key_commands[key];
     }
     return cmd;
@@ -33,7 +32,7 @@ REGISTER_OBSERVATION(keyboard_velocity_commands)
 }
 
 State_RLBase::State_RLBase(int state_mode, std::string state_string)
-: FSMState(state_mode, state_string) 
+: FSMState(state_mode, state_string)
 {
     auto cfg = param::config["FSM"][state_string];
     auto policy_dir = param::parser_policy_dir(cfg["policy_dir"].as<std::string>());
@@ -55,7 +54,7 @@ State_RLBase::State_RLBase(int state_mode, std::string state_string)
 void State_RLBase::run()
 {
     auto action = env->action_manager->processed_actions();
-    for(int i(0); i < env->robot->data.joint_ids_map.size(); i++) {
+    for(int i(0); i < (int)env->robot->data.joint_ids_map.size(); i++) {
         lowcmd->msg_.motor_cmd()[env->robot->data.joint_ids_map[i]].q() = action[i];
     }
 }

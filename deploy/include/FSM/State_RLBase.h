@@ -11,11 +11,11 @@ class State_RLBase : public FSMState
 {
 public:
     State_RLBase(int state_mode, std::string state_string);
-    
+
     void enter()
     {
-        // set gain
-        for (int i = 0; i < env->robot->data.joint_stiffness.size(); ++i)
+        // stiffness/damping in deploy.yaml are in physical order (hw0-hw28)
+        for (int i = 0; i < (int)env->robot->data.joint_stiffness.size(); ++i)
         {
             lowcmd->msg_.motor_cmd()[i].kp() = env->robot->data.joint_stiffness[i];
             lowcmd->msg_.motor_cmd()[i].kd() = env->robot->data.joint_damping[i];
@@ -24,22 +24,18 @@ public:
         }
 
         env->robot->update();
-        // Start policy thread
         policy_thread_running = true;
         policy_thread = std::thread([this]{
             using clock = std::chrono::high_resolution_clock;
             const std::chrono::duration<double> desiredDuration(env->step_dt);
             const auto dt = std::chrono::duration_cast<clock::duration>(desiredDuration);
 
-            // Initialize timing
             auto sleepTill = clock::now() + dt;
             env->reset();
 
             while (policy_thread_running)
             {
                 env->step();
-
-                // Sleep
                 std::this_thread::sleep_until(sleepTill);
                 sleepTill += dt;
             }
@@ -47,7 +43,7 @@ public:
     }
 
     void run();
-    
+
     void exit()
     {
         policy_thread_running = false;

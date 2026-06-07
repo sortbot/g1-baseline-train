@@ -69,6 +69,23 @@ public:
 
         states.push_back(std::move(state));
     }
+
+    // 强制切换到指定状态（用于自动启动）
+    bool forceChangeState(int target_state_id)
+    {
+        for(auto & state : states)
+        {
+            if(state->isState(target_state_id))
+            {
+                spdlog::info("FSM: Force change from {} to {}", currentState->getStateString(), state->getStateString());
+                currentState->exit();
+                currentState = state;
+                currentState->enter();
+                return true;
+            }
+        }
+        return false;
+    }
     
     ~CtrlFSM()
     {

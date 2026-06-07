@@ -48,6 +48,21 @@ int main(int argc, char** argv)
     auto fsm = std::make_unique<CtrlFSM>(param::config["FSM"]);
     fsm->start();
 
+    // Auto-transition to configured initial state (skip waiting for button press)
+    if (param::config["FSM"]["initial_state"]) {
+        std::string init_name = param::config["FSM"]["initial_state"].as<std::string>();
+        if (init_name != "Passive") {
+            usleep(500000);  // 0.5s for Passive enter() to finish
+            for (auto& s : fsm->states) {
+                if (s->getStateString() == init_name) {
+                    spdlog::info("Auto-start: forcing transition to {}", init_name);
+                    fsm->forceChangeState(s->getState());
+                    break;
+                }
+            }
+        }
+    }
+
     std::cout << "Press [L2 + Up] to enter FixStand mode.\n";
     std::cout << "And then press [R1 + X] to start controlling the robot.\n";
 
