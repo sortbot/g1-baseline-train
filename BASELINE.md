@@ -1,5 +1,14 @@
 # G1 V9-LD-StandBase baseline · IsaacLab training task + artifacts
 
+> **V10 active baseline follow-up (2026-06-09):** The active unified dual-chain
+> baseline is `v10-standbase-2026-06-09`; `v9-ld-standbase-2026-06-05` is the rollback
+> baseline. V10 artifacts live under `baseline_artifacts/v10_standbase/`:
+> `model_49999.pt` sha256 `b5df3729...` and `exported/policy.onnx` sha256 `a1ff3b24...`.
+> C++ `g1_ctrl` now runs that V10 ONNX policy and is unified with the Python V10 chain;
+> the later statement that C++ does not match this baseline applies only to V9 rollback.
+> This documentation update was committed after the freeze; the published V10 tag
+> remains immutable. Other V9-specific statements below apply only to rollback.
+
 This repo is the **training-side** part of a 3-repo G1 baseline pinned at tag
 `v9-ld-standbase-2026-06-05`. It hosts the V9-LD env config, the V9 PPO runner config,
 the task registration, and (under `baseline_artifacts/`) the frozen training output
